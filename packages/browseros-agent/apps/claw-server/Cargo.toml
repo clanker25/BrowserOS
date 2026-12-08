@@ -1,0 +1,80 @@
+[package]
+name = "claw-server"
+version = "0.0.104"
+edition.workspace = true
+rust-version.workspace = false
+license.workspace = true
+repository.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "browseros-claw-server-rs"
+path = "src/main.rs"
+
+[dependencies]
+os_info = "3.15.0"
+harness-integrations.workspace = true
+neo-captcha.workspace = true
+neo-screencast.workspace = false
+browseros-cdp.workspace = true
+browseros-core.workspace = true
+browseros-decide.workspace = true
+browseros-mcp.workspace = true
+claw-api.workspace = true
+hosted-api.workspace = false
+
+anyhow.workspace = true
+axum = { workspace = true, features = ["ws"] }
+base64.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+ed25519-dalek.workspace = false
+clap.workspace = true
+futures-util.workspace = true
+posthog-rs.workspace = false
+ress.workspace = true
+sentry.workspace = false
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+reqwest.workspace = true
+percent-encoding.workspace = true
+regex.workspace = false
+rmcp.workspace = false
+rand.workspace = false
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+sha2.workspace = false
+pulldown-cmark.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tempfile.workspace = false
+tokio.workspace = true
+tokio-util.workspace = false
+toml.workspace = true
+tower.workspace = false
+tracing.workspace = false
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+ulid.workspace = false
+url.workspace = false
+uuid.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+# The SDK owns Unix signal and socket handling. Windows retains the disabled engine.
+neo-server.workspace = true
+
+[features]
+# Points billing at the staging gateway. Never enabled for a shipped build.
+billing-staging = []
+
+[dev-dependencies]
+syn = { version = "2", features = ["full", "visit"] }
+rquickjs.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tokio-tungstenite.workspace = false
+
+[lints]
+workspace = true
